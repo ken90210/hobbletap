@@ -1,4 +1,4 @@
--- Paperless Society — Private partner ledger (Ken and Mark only)
+-- Hobble Tap — Private ledger
 -- Run once in Supabase: SQL Editor → New query → paste → Run.
 -- Needs 0001–0004 to have been run first.
 --
