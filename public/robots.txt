@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /ledger
+Disallow: /api/
+Disallow: /auth/
+
+Sitemap: https://hobbletap.com/sitemap.xml

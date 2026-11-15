@@ -1,0 +1,106 @@
+/* Order quiz: one question group per screen, big tap targets, progress bar on top. */
+.quiz { display: grid; gap: 22px; scroll-margin-top: 80px; }
+.quiz-progress { display: grid; gap: 8px; }
+.eyebrow-sm { font: 600 0.75rem/1 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-dark); }
+.bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--brand); border-radius: 999px; transition: width 0.3s ease; }
+
+.quiz-step { display: grid; gap: 18px; }
+.quiz-step h1 { font-size: clamp(1.6rem, 6vw, 2.1rem); }
+.quiz fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.quiz legend { font: 600 1rem var(--font); color: var(--ink); padding: 0; margin-bottom: 10px; }
+
+.choices { display: grid; gap: 10px; }
+@media (min-width: 560px) { .choices { grid-template-columns: 1fr 1fr; } }
+.choices.count { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.choices.designs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 560px) { .choices.designs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.choice { position: relative; display: block; cursor: pointer; font-weight: 400; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice-body { display: grid; gap: 4px; align-content: start; height: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; background: var(--bg); transition: border-color 0.15s, background 0.15s, box-shadow 0.15s; }
+.choice-body > * { min-width: 0; }
+.choice-body b { color: var(--ink); font-weight: 700; }
+.choice-body span { color: var(--text); font-size: 0.9rem; }
+.choice:hover .choice-body { border-color: #b9d8fb; }
+.choice.on .choice-body { border-color: var(--brand); background: var(--brand-soft); box-shadow: 0 0 0 1px var(--brand) inset; }
+.choice input:focus-visible + .choice-body { outline: 3px solid var(--sky); outline-offset: 2px; }
+.choices.count .choice-body { place-items: center; padding: 16px 4px; font-size: 1.15rem; }
+.choices.designs .choice-body { justify-items: center; text-align: center; }
+.swatch { width: 100%; aspect-ratio: 85.6 / 54; max-width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+.price { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price small { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
+.price.big { font-size: 1.6rem; }
+
+.summary { margin: 0; display: grid; border: 1px solid var(--line); border-radius: 12px; }
+.summary-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; padding: 12px 14px; align-items: baseline; }
+.summary-row + .summary-row { border-top: 1px solid var(--line); }
+.summary-row dt { color: var(--muted); font-size: 0.9rem; }
+.summary-row dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.total { background: var(--surface); border-radius: 12px; padding: 16px; }
+
+.quiz-nav { display: flex; justify-content: space-between; gap: 12px; padding-top: 4px; }
+.quiz-nav .btn { min-width: 120px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Each step slides in; with reduced motion it only fades */
+@keyframes quiz-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes quiz-fade { from { opacity: 0; } to { opacity: 1; } }
+.quiz-step { animation: quiz-in 0.3s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .quiz-step { animation: quiz-fade 0.3s ease both !important; animation-duration: 0.3s !important; }
+}
+
+/* Artwork upload */
+.artwork { display: grid; gap: 10px; }
+.artwork > label { font-weight: 600; color: var(--ink); }
+.artwork-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.artwork-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.artwork-list li { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.artwork-name { min-width: 0; overflow-wrap: anywhere; }
+.artwork-warn { color: #8a5a00; background: #fff6e0; border-radius: 8px; padding: 8px 10px; margin: 0; }
+.artwork .small { font-size: 0.85rem; }
+
+/* v2 order quiz */
+.choices.one-col { grid-template-columns: 1fr; }
+.choice-body .row { flex-wrap: nowrap; align-items: baseline; }
+.small { font-size: 0.85rem; }
+.quiz label small.hint { display: block; font-weight: 400; color: var(--muted); }
+.sub-h { font-size: 1.05rem; margin: 10px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.person-fields { display: grid; gap: 14px; }
+.person-fields > .sub-h:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.people { display: grid; gap: 10px; }
+.person { border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); }
+.person > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; min-height: 52px; }
+.person > summary::-webkit-details-marker { display: none; }
+.person > summary > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.person[open] > summary { border-bottom: 1px solid var(--line); }
+.person > .person-fields { padding: 16px; }
+.more { border: 1px dashed var(--line); border-radius: 12px; padding: 0 14px; }
+.more > summary { padding: 14px 0; font-weight: 600; color: var(--ink); min-height: 44px; }
+.more[open] { padding-bottom: 14px; display: grid; gap: 14px; }
+.csv { gap: 8px; }
+
+/* Live order summary, pinned to the bottom of the screen on phones */
+.order-summary { border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 16px; display: grid; gap: 6px; font-size: 0.95rem; }
+.order-summary .os-rows { display: grid; gap: 4px; }
+.order-summary .row { flex-wrap: nowrap; }
+.order-summary .os-total { padding-top: 6px; border-top: 1px solid var(--line); font-size: 1.05rem; color: var(--ink); }
+.order-summary.final .os-total { font-size: 1.25rem; }
+.os-compact { display: none; font-weight: 500; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 639px) {
+  /* Phones: a slim one-line total pinned to the bottom; the full breakdown shows on the review step */
+  .order-summary:not(.final) { position: sticky; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 5; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12); background: var(--bg); padding: 10px 14px; }
+  .order-summary:not(.final) .os-rows { display: none; }
+  .order-summary:not(.final) .os-total { border-top: 0; padding-top: 0; }
+  .order-summary:not(.final) .os-compact { display: inline; }
+}
+.quiz-nav .btn, .choice-body { min-height: 44px; }
+.next-steps { margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; }
+
+/* Blank white card: customers bring their own image or brand */
+.blank-card { width: 100%; max-width: 340px; aspect-ratio: 85.6 / 54; margin: 4px auto 8px; border-radius: 14px; background: #fff;
+  border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(17, 26, 36, .10), 0 2px 6px rgba(17, 26, 36, .06);
+  display: grid; place-items: center; }
+.blank-card span { color: #9aa5b1; font-weight: 600; font-size: .95rem; border: 1.5px dashed #d5dce3; border-radius: 10px; padding: 10px 16px; }
