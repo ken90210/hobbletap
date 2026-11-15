@@ -73,14 +73,11 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- Header ---------- */
 .site-header{position:relative;z-index:20;border-bottom:1px solid var(--line);background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
-.header-inner{display:flex;align-items:center;gap:12px;height:56px}
+.header-inner{display:flex;align-items:center;gap:12px;height:76px}
+@media (max-width:899px){.header-inner{height:62px}}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
-.logo img{width:auto;height:34px}
-.tagline{display:block;margin-left:4px;padding-left:12px;border-left:2px solid #016051;font:500 .78rem/1.15 var(--font);color:#016051;white-space:nowrap}
-.tagline b{font-weight:800;color:#08a37a}
-.tagline b.soc{color:#016051}
-@media (max-width:899px){.tagline{font-size:.68rem;padding-left:9px;margin-left:0}}
-@media (max-width:379px){.tagline{display:none}}
+.logo img{width:auto;height:56px}
+@media (max-width:899px){.logo img{height:44px}}
 .logo-words{display:flex;flex-direction:column;line-height:1}
 .logo-words b{font:800 .98rem/1 var(--font);color:var(--ink);letter-spacing:.05em}
 .logo-words span{font:600 .62rem/1 var(--font);color:var(--green);letter-spacing:.4em;margin-top:4px}
@@ -140,7 +137,7 @@ main{min-height:0;display:flex;flex-direction:column}
 .teaser .go{margin-left:auto;flex:none;color:var(--brand);font-weight:600;white-space:nowrap}
 
 /* ---------- Smart networking cards (top of page) ---------- */
-.sn{padding:clamp(20px,4vh,48px) 0;min-height:calc(100vh - 57px);min-height:calc(100dvh - 57px);display:flex;align-items:center}
+.sn{padding:clamp(20px,4vh,48px) 0;min-height:calc(100vh - 77px);min-height:calc(100dvh - 77px);display:flex;align-items:center}
 .sn>.wrap{width:100%}
 .sn-panel{text-align:center;display:grid;justify-items:center;gap:clamp(12px,2.2vh,20px);max-width:880px;margin:0 auto}
 .sn-eyebrow{font:600 .74rem/1 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--green);background:#e9f5ec;border-radius:999px;padding:7px 12px}
@@ -171,7 +168,7 @@ main{min-height:0;display:flex;flex-direction:column}
 .js .sn-grid .rc-reveal:nth-child(6){transition-delay:.25s}
 
 /* ---------- More than a review card ---------- */
-.rc{padding:clamp(16px,3vh,40px) 0;min-height:calc(100vh - 57px);min-height:calc(100dvh - 57px);display:flex;align-items:center}
+.rc{padding:clamp(16px,3vh,40px) 0;min-height:calc(100vh - 77px);min-height:calc(100dvh - 77px);display:flex;align-items:center}
 .rc>.wrap{width:100%}
 .rc-panel{position:relative;overflow:hidden;border-radius:28px;border:1px solid #e3ece6;
   background:radial-gradient(110% 85% at 100% 0%,#eaf4fd 0%,transparent 55%),radial-gradient(90% 70% at 0% 100%,#edf7f0 0%,transparent 60%),#fff;
@@ -426,8 +423,7 @@ a.powered:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="/" aria-label="Hobble Tap home">
-      <img src="/hobble-tap-logo-v2.png" alt="" width="109" height="34">
-      <span class="tagline" aria-hidden="true">for a <b>paperless</b><br><b class="soc">society</b></span>
+      <img src="/hobble-tap-logo-v3.png" alt="Hobble Tap, for a paperless society" width="188" height="56">
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul>
