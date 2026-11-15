@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title: { default: "Hobble Tap", template: "%s · Hobble Tap" },
   description,
   icons: {
-    icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon-96.png", sizes: "96x96", type: "image/png" }, { url: "/logo-mark.png", sizes: "192x192", type: "image/png" }],
-    apple: "/apple-touch-icon.png",
+    icon: [{ url: "/favicon-v2.ico", sizes: "48x48" }, { url: "/favicon-96-v2.png", sizes: "96x96", type: "image/png" }, { url: "/logo-mark-v2.png", sizes: "192x192", type: "image/png" }],
+    apple: "/apple-touch-icon-v2.png",
   },
   // Link preview card for WhatsApp, iMessage, Facebook, LinkedIn and X
   openGraph: {
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
     locale: "en_GB",
     title: "Hobble Tap · One tap shares your whole business",
     description,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Hobble Tap: one tap shares your whole business" }],
+    images: [{ url: "/og-image-v2.jpg", width: 1200, height: 630, alt: "Hobble Tap: one tap shares your whole business" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og-image.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/og-image-v2.jpg"] },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };

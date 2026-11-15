@@ -121,7 +121,7 @@ export default async function PublicProfilePage({ params, searchParams }: Props)
         ) : (
           <Link href="/" className="pp-powered">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-mark.png" alt="" width={26} height={26} />
+            <img src="/logo-mark-v2.png" alt="" width={26} height={26} />
             <span>Get your own at Hobble Tap</span>
           </Link>
         )}

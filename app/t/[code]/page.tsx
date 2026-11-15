@@ -39,7 +39,7 @@ export default async function ItemTag({ params }: { params: Promise<{ code: stri
       <footer className="pp-foot">
         <Link href="/" className="pp-powered">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-mark.png" alt="" width={26} height={26} />
+          <img src="/logo-mark-v2.png" alt="" width={26} height={26} />
           <span>Protected by Hobble Tap</span>
         </Link>
       </footer>
