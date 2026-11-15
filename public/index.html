@@ -52,7 +52,7 @@
   --sky:#188bf6;          /* the hint of blue: focus, tap glow, accents */
   --sky-soft:#e8f3fe;
   --green:#01574b;
-  --green-light:#3ecd9d;
+  --green-light:#0bd69f;
   --card-dark:#111a24;
   --navy:#0f2a1f;
   --gold:#c9a227;
@@ -76,6 +76,10 @@ h1,h2,h3,p{margin:0}
 .header-inner{display:flex;align-items:center;gap:12px;height:56px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
 .logo img{width:auto;height:34px}
+.tagline{display:block;margin-left:4px;padding-left:12px;border-left:2px solid #016051;font:500 .78rem/1.15 var(--font);color:#016051;white-space:nowrap}
+.tagline b{font-weight:800;color:#08a37a}
+.tagline b.soc{color:#016051}
+@media (max-width:1023px){.tagline{display:none}}
 .logo-words{display:flex;flex-direction:column;line-height:1}
 .logo-words b{font:800 .98rem/1 var(--font);color:var(--ink);letter-spacing:.05em}
 .logo-words span{font:600 .62rem/1 var(--font);color:var(--green);letter-spacing:.4em;margin-top:4px}
@@ -421,7 +425,8 @@ a.powered:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="/" aria-label="Hobble Tap home">
-      <img src="/hobble-tap-logo.png" alt="" width="108" height="34">
+      <img src="/hobble-tap-logo.png" alt="" width="109" height="34">
+      <span class="tagline" aria-hidden="true">for a <b>paperless</b><br><b class="soc">society</b></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul>

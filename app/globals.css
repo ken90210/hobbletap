@@ -50,6 +50,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 summary { cursor: pointer; }
 .brand-link { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand-link img { width: auto; height: 36px; }
+.tagline { display: block; white-space: nowrap; padding-left: 10px; border-left: 2px solid #016051; font: 500 0.78rem/1.15 var(--font); color: #016051; }
+.tagline b { font-weight: 800; color: #08a37a; }
+.tagline b.soc { color: #016051; }
+@media (max-width: 1023px) { .tagline { display: none; } }
 .wordmark { display: flex; flex-direction: column; line-height: 1; }
 .wordmark b { font: 800 0.95rem/1 var(--font); color: var(--ink); letter-spacing: 0.04em; }
 .wordmark span { font: 600 0.55rem/1 var(--font); color: var(--green); letter-spacing: 0.42em; margin-top: 4px; }
