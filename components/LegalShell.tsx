@@ -10,7 +10,7 @@ export function LegalShell({ title, updated, children }: { title: string; update
           <Logo />
           <nav className="row" aria-label="Legal">
             <Link className="btn quiet" href="/contact">Contact</Link>
-            <Link className="btn" href="/order">Order Now</Link>
+            <Link className="btn" href="/#sticker">Get your free sticker</Link>
           </nav>
         </div>
       </header>

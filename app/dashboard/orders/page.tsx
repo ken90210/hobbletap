@@ -25,7 +25,7 @@ export default async function OrdersPage() {
       {orders.length === 0 ? (
         <div className="panel tint">
           <p>No orders yet.</p>
-          <div className="row"><Link className="btn" href="/order">Order a card</Link></div>
+          <div className="row"><Link className="btn" href="/#sticker">Get your free sticker</Link></div>
         </div>
       ) : null}
       {orders.map((o) => {

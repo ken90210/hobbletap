@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Free paper audit", description: "Fin
 export default function AuditPage() {
   return (
     <>
-      <header className="app-header"><div className="wrap"><Logo /><Link href="/order" className="muted">Order cards</Link></div></header>
+      <header className="app-header"><div className="wrap"><Logo /><Link href="/#sticker" className="muted">Get your free sticker</Link></div></header>
       <main className="wrap" style={{ maxWidth: 720 }}>
         <div className="page-head">
           <h1>Free paper audit</h1>

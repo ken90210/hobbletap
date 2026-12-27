@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const description = "NFC smart cards and digital profiles for businesses and individuals. One tap shares your details, links and socials, with no app needed.";
+const description = "NFC stickers and digital profiles for businesses and individuals. One tap shares your details, links and socials, with no app needed.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hobbletap.com"),

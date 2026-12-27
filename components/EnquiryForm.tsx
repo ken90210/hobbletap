@@ -81,7 +81,7 @@ export function EnquiryForm({ kind }: { kind: "contact" | "paper_audit" | "team_
         </>
       ) : null}
       {quote ? (
-        <label>How many cards?
+        <label>How many stickers?
           <select name="quantity" defaultValue="1">
             <option>1</option><option>5</option><option>10</option><option>25</option><option>50</option><option>100+</option>
           </select>

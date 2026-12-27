@@ -27,16 +27,14 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>What you can buy</h2>
+        <h2>What we offer</h2>
         <ul>
-          <li><b>NFC smart card</b> (£30): a card custom-printed with your design that opens the web address you choose.</li>
-          <li><b>Digital profile</b> (£80): your own profile page, hosted by us, which you fill in from your account with your contact details, links, photo and branding, plus a Save contact button.</li>
-          <li><b>Smart card + digital profile</b> (£110): a custom card that opens your own digital profile.</li>
-          <li><b>Free profile</b> (£0): a profile you create and manage yourself, with no card.</li>
+          <li><b>Free sticker</b> (£0): an NFC sticker that opens your Hobble Tap page. Ask for one on our homepage and we&apos;ll contact you to arrange it.</li>
+          <li><b>Free profile</b> (£0): a profile page you create and manage yourself.</li>
         </ul>
         <p>
-          Team orders are priced per card and per profile. Prices are in pounds sterling, are one-off, and are shown at checkout before
-          you pay. There&apos;s no monthly subscription.
+          We aren&apos;t taking new orders for printed cards or paid profiles at the moment. If you ordered one before, the rest of these
+          terms still apply to your order.
         </p>
       </section>
 
