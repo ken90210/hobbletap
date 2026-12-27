@@ -12,7 +12,7 @@ const MESSAGES: Record<string, string> = {
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; message?: string }> }) {
   const { next, message } = await searchParams;
   return (
-    <AuthShell title="Log in" intro="Manage your profiles, links and cards.">
+    <AuthShell title="Log in" intro="Manage your profiles, links and stickers.">
       <div className="stack">
         {message && MESSAGES[message] ? <p className="notice info">{MESSAGES[message]}</p> : null}
         <LoginForm next={next} />

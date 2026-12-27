@@ -48,7 +48,7 @@ export function DeleteForm({ profileId }: { profileId: string }) {
   return (
     <form action={action} className="panel" style={{ borderColor: "var(--red)" }}>
       <p>
-        This deletes the profile and its social links for good. Anyone with the link, or a card pointing to it, will see &ldquo;not found&rdquo;.
+        This deletes the profile and its social links for good. Anyone with the link, or a sticker pointing to it, will see &ldquo;not found&rdquo;.
       </p>
       {state?.error ? <p className="notice error" role="alert">{state.error}</p> : null}
       <input type="hidden" name="id" value={profileId} />

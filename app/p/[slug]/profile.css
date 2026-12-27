@@ -33,7 +33,6 @@
 .pp-foot { font-size: 0.8rem; }
 .pp-powered { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; letter-spacing: 0.02em; }
 .pp-powered img { height: 26px; width: auto; }
-.pp-bb .pp-powered span { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
 
 /* Gentle entrance: rise normally, fade only when reduced motion is on */
 @keyframes pp-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }

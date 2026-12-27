@@ -11,10 +11,10 @@ export function ClaimForm({ initialCode }: { initialCode?: string }) {
       {state?.ok ? <p className="notice ok" role="status">{state.ok}</p> : null}
       <div className="inline-form" style={{ gridTemplateColumns: "1fr auto" }}>
         <label htmlFor="claim-code">
-          Code on the back of your card
+          Sticker code <small>Tap the sticker with your phone and this fills in for you</small>
           <input id="claim-code" name="code" defaultValue={initialCode ?? ""} placeholder="e.g. K7Q2M9XD" autoCapitalize="characters" required />
         </label>
-        <SubmitButton className="btn secondary" pending="Adding…">Add card</SubmitButton>
+        <SubmitButton className="btn secondary" pending="Adding…">Add sticker</SubmitButton>
       </div>
     </form>
   );
@@ -28,10 +28,10 @@ export function CreateForm() {
       {state?.ok ? <p className="notice ok" role="status">{state.ok}</p> : null}
       <div className="inline-form" style={{ gridTemplateColumns: "1fr auto" }}>
         <label htmlFor="new-label">
-          Name it <small>Optional, e.g. &ldquo;Black card&rdquo; or &ldquo;Shop counter&rdquo;</small>
+          Name it <small>Optional, e.g. &ldquo;Front door&rdquo; or &ldquo;Shop counter&rdquo;</small>
           <input id="new-label" name="label" maxLength={60} />
         </label>
-        <SubmitButton className="btn secondary" pending="Making…">Make a card link</SubmitButton>
+        <SubmitButton className="btn secondary" pending="Making…">Make a sticker link</SubmitButton>
       </div>
     </form>
   );

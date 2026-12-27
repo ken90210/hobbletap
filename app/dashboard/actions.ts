@@ -64,7 +64,7 @@ export async function createProfile(_: FormState, formData: FormData): Promise<F
   let newId: string;
   try {
     const brand = String(formData.get("brand")) as Brand;
-    if (!(brand in BRANDS)) throw new FieldError("Choose Hobble Tap or Beep Bop.");
+    if (!(brand in BRANDS)) throw new FieldError("Choose a business or personal profile.");
     const fields = readProfileFields(formData);
 
     const { count } = await supabase.from("profiles").select("id", { count: "exact", head: true }).eq("owner_user_id", user.id);

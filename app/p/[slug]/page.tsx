@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getPublicProfile(slug);
   if (!p) return { title: "Profile not found", robots: { index: false } };
   const subtitle = [p.job_title, p.company_name].filter(Boolean).join(" · ");
-  const title = p.brand === "beepbop" ? `${p.display_name} · Beep Bop` : `${p.display_name} · Hobble Tap`;
+  const title = `${p.display_name} · Hobble Tap`;
   const description = subtitle || p.biography || undefined;
   return {
     title: { absolute: title },
@@ -112,19 +112,11 @@ export default async function PublicProfilePage({ params, searchParams }: Props)
       </main>
 
       <footer className="pp-foot">
-        {bb ? (
-          <a href="https://plsbeepbop.com" className="pp-powered">
-            <span>Powered by</span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/beep-bop.png" alt="Beep Bop" width={46} height={36} />
-          </a>
-        ) : (
-          <Link href="/" className="pp-powered">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-mark-v2.png" alt="" width={26} height={26} />
-            <span>Get your own at Hobble Tap</span>
-          </Link>
-        )}
+        <Link href="/" className="pp-powered">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-mark-v2.png" alt="" width={26} height={26} />
+          <span>Get your own at Hobble Tap</span>
+        </Link>
       </footer>
     </div>
   );

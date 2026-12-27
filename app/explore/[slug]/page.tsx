@@ -49,7 +49,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         </div>
         <div className="panel tint">
           <b>Like this?</b>
-          <p className="muted">Get your own tap card and digital profile, free to start.</p>
+          <p className="muted">Get your own tap sticker and page, free to start.</p>
           <div className="row"><Link className="btn small" href="/signup">Create my profile</Link></div>
         </div>
       </main>

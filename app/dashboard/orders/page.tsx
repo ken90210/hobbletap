@@ -20,7 +20,7 @@ export default async function OrdersPage() {
     <div className="stack" style={{ gap: 24 }}>
       <div className="page-head">
         <h1>My orders</h1>
-        <p>Track your cards from order to doorstep.</p>
+        <p>Track the orders you&apos;ve placed.</p>
       </div>
       {orders.length === 0 ? (
         <div className="panel tint">

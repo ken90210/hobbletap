@@ -59,7 +59,7 @@ export default async function EditProfile({
 
       <div className="page-head">
         <div className="row">
-          <span className={`pill ${p.brand}`}>{p.brand === "beepbop" ? "Beep Bop" : "Business"}</span>
+          <span className={`pill ${p.brand}`}>{p.brand === "beepbop" ? "Personal" : "Business"}</span>
           <span className={`pill ${p.status}`}>{p.status === "published" ? "Live" : p.status === "draft" ? "Draft" : "Archived"}</span>
           {p.is_default ? <span className="pill default">Default</span> : null}
         </div>
@@ -107,7 +107,7 @@ export default async function EditProfile({
           <h2>Last 30 days</h2>
           <div className="stats">
             <Stat n={counts.view} label="Profile views" />
-            <Stat n={counts.tap} label="Card taps" />
+            <Stat n={counts.tap} label="Sticker taps" />
             <Stat n={counts.qr} label="QR scans" />
             <Stat n={counts.save} label="Contacts saved" />
             <Stat n={counts.lead} label="New leads" />
@@ -120,11 +120,11 @@ export default async function EditProfile({
         <div className="share-grid">
           <div className="stack" style={{ gap: 8 }}>
             <b>QR code</b>
-            <p className="muted">Print it on flyers, menus, shop windows or the back of your card. Scans are counted separately.</p>
+            <p className="muted">Print it on flyers, menus, shop windows or posters. Scans are counted separately.</p>
             <QrCode url={`${url}?src=qr`} filename={`${p.slug}-qr`} dark={p.brand === "beepbop" ? "#3d7bff" : "#0f172a"} />
           </div>
           <div className="stack" style={{ gap: 8 }}>
-            <b>NFC cards</b>
+            <b>NFC stickers</b>
             {cards.length ? (
               <ul className="plain">
                 {cards.map((c) => (
@@ -132,9 +132,9 @@ export default async function EditProfile({
                 ))}
               </ul>
             ) : (
-              <p className="muted">No cards point here yet.</p>
+              <p className="muted">No stickers point here yet.</p>
             )}
-            <Link className="btn quiet small" href="/dashboard/cards">Manage cards</Link>
+            <Link className="btn quiet small" href="/dashboard/cards">Manage stickers</Link>
           </div>
         </div>
       </section>

@@ -67,7 +67,7 @@ export function ProfileForm({ brand, profile, origin }: { brand: Brand; profile?
             }}
           />
         </span>
-        {editing ? <small>Changing this breaks links and cards you&apos;ve already shared.</small> : <small>Letters, numbers and dashes.</small>}
+        {editing ? <small>Changing this breaks links and stickers you&apos;ve already shared.</small> : <small>Letters, numbers and dashes.</small>}
       </label>
 
       <fieldset className="panel tint" style={{ margin: 0 }}>
@@ -110,7 +110,7 @@ export function ProfileForm({ brand, profile, origin }: { brand: Brand; profile?
       </label>
 
       <div className="row">
-        <SubmitButton className={business ? "btn" : "btn beepbop"} pending={editing ? "Saving…" : "Creating…"}>
+        <SubmitButton className="btn" pending={editing ? "Saving…" : "Creating…"}>
           {editing ? "Save changes" : "Create profile"}
         </SubmitButton>
       </div>

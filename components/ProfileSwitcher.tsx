@@ -15,7 +15,7 @@ export function ProfileSwitcher({
       <select value={current} onChange={(e) => router.push(`/dashboard/p/${e.target.value}`)}>
         {profiles.map((p) => (
           <option key={p.id} value={p.id}>
-            {p.display_name} — {p.brand === "beepbop" ? "Beep Bop" : "Hobble Tap"}
+            {p.display_name} — {p.brand === "beepbop" ? "Personal" : "Business"}
           </option>
         ))}
       </select>

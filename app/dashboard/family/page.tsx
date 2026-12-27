@@ -42,7 +42,7 @@ export default async function FamilyPage() {
       </section>
 
       {items.length === 0 ? (
-        <p className="muted">No items yet. Add one above, then link a tag to it in <Link href="/dashboard/cards">My cards</Link>.</p>
+        <p className="muted">No items yet. Add one above, then link a tag to it in <Link href="/dashboard/cards">My stickers</Link>.</p>
       ) : null}
 
       {items.map((it) => {

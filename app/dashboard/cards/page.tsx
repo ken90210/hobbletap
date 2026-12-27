@@ -6,7 +6,7 @@ import { SubmitButton } from "@/components/SubmitButton";
 import { assignCard, releaseCard } from "./actions";
 import { ClaimForm, CreateForm } from "./forms";
 
-export const metadata: Metadata = { title: "My cards" };
+export const metadata: Metadata = { title: "My stickers" };
 
 type Card = { code: string; label: string | null; profile_id: string | null; item_id: string | null; tap_count: number; last_tap_at: string | null };
 
@@ -25,26 +25,26 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
   return (
     <div className="stack" style={{ gap: 24 }}>
       <div className="page-head">
-        <h1>My cards</h1>
-        <p>Every NFC card, sticker or key tag you own. Point each one at a profile or a family item, and change it any time without reprinting.</p>
+        <h1>My stickers</h1>
+        <p>Every sticker or tag you own. Choose what each one opens, and change it whenever you like.</p>
       </div>
 
       <section className="panel">
-        <h2>Got a Hobble Tap card?</h2>
+        <h2>Got a Hobble Tap sticker?</h2>
         <ClaimForm initialCode={code} />
       </section>
 
       <section className="panel">
-        <h2>Using your own blank NFC card or sticker?</h2>
+        <h2>Using your own blank NFC sticker?</h2>
         <p className="muted">
-          Make a card link, then write it onto the chip with a free app like <b>NFC Tools</b> (Write → Add a record → URL). NTAG215 and NTAG213 both work.
+          Make a sticker link, then write it onto the chip with a free app like <b>NFC Tools</b> (Write → Add a record → URL). NTAG215 and NTAG213 both work.
         </p>
         <CreateForm />
       </section>
 
       <section className="stack">
-        <h2>Your cards ({cards.length})</h2>
-        {cards.length === 0 ? <p className="muted">No cards yet.</p> : null}
+        <h2>Your stickers ({cards.length})</h2>
+        {cards.length === 0 ? <p className="muted">No stickers yet.</p> : null}
         {cards.map((c) => {
           const link = `${origin}/c/${c.code}`;
           const current = c.profile_id ? `profile:${c.profile_id}` : c.item_id ? `item:${c.item_id}` : "";
@@ -52,7 +52,7 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
             <article className="panel" key={c.code}>
               <div className="row between">
                 <div>
-                  <b>{c.label || "Card"}</b> <code>{c.code}</code>
+                  <b>{c.label || "Sticker"}</b> <code>{c.code}</code>
                   <p className="muted">
                     {c.tap_count} taps{c.last_tap_at ? ` · last ${new Date(c.last_tap_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : ""}
                   </p>
@@ -69,7 +69,7 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
                     <optgroup label="Profiles">
                       {(profiles ?? []).map((p) => (
                         <option key={p.id} value={`profile:${p.id}`}>
-                          {p.display_name} ({p.brand === "beepbop" ? "Beep Bop" : "Business"}{p.status !== "published" ? ", draft" : ""})
+                          {p.display_name} ({p.brand === "beepbop" ? "Personal" : "Business"}{p.status !== "published" ? ", draft" : ""})
                         </option>
                       ))}
                     </optgroup>
@@ -90,7 +90,7 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
               </form>
               <form action={releaseCard}>
                 <input type="hidden" name="code" value={c.code} />
-                <SubmitButton className="linkish" pending="Removing…">Remove this card from my account</SubmitButton>
+                <SubmitButton className="linkish" pending="Removing…">Remove this sticker from my account</SubmitButton>
               </form>
             </article>
           );

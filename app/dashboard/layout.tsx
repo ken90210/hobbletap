@@ -17,7 +17,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <Logo href="/dashboard" />
           <nav className="row app-nav" aria-label="Account">
             <Link href="/dashboard">Profiles</Link>
-            <Link href="/dashboard/cards">Cards</Link>
+            <Link href="/dashboard/cards">Stickers</Link>
             <Link href="/dashboard/family">Family</Link>
             <Link href="/dashboard/orders">Orders</Link>
             <Link href="/dashboard/account">Account</Link>

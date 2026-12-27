@@ -72,7 +72,7 @@ summary { cursor: pointer; }
 form { display: grid; gap: 14px; }
 label { display: grid; gap: 6px; font: 600 0.9rem var(--font); color: var(--ink); }
 label small { font-weight: 400; color: var(--muted); }
-input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], select, textarea {
+input:not([type]), input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], select, textarea {
   font: inherit; font-size: 1rem; width: 100%; padding: 12px 13px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink);
 }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }

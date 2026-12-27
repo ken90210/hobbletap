@@ -34,14 +34,14 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
       <div className="row">
         <Link className="btn" href="/dashboard/new?brand=paperless">+ Business profile</Link>
-        <Link className="btn beepbop" href="/dashboard/new?brand=beepbop">+ Beep Bop personal profile</Link>
+        <Link className="btn secondary" href="/dashboard/new?brand=beepbop">+ Personal profile</Link>
       </div>
 
       {active.length === 0 ? (
         <div className="panel tint">
           <h2>No profiles yet</h2>
           <p>
-            Start with a <b>business profile</b> for your company, or a <b>Beep Bop</b> profile for personal sharing. You can add as many as you
+            Start with a <b>business profile</b> for your company, or a <b>personal profile</b> for personal sharing. You can add as many as you
             need, all under this one login.
           </p>
         </div>
@@ -73,7 +73,7 @@ function ProfileCard({ p, origin }: { p: Profile; origin: string }) {
   return (
     <article className="profile-card">
       <div className="row">
-        <span className={`pill ${p.brand}`}>{p.brand === "beepbop" ? "Beep Bop" : "Business"}</span>
+        <span className={`pill ${p.brand}`}>{p.brand === "beepbop" ? "Personal" : "Business"}</span>
         <span className={`pill ${p.status}`}>{p.status === "published" ? "Live" : p.status === "draft" ? "Draft" : "Archived"}</span>
         {p.is_default ? <span className="pill default">Default</span> : null}
       </div>

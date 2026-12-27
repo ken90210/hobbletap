@@ -76,7 +76,7 @@ export type ButtonKind = keyof typeof BUTTON_KINDS;
 
 export const BRANDS: Record<Brand, { name: string; type: string; blurb: string }> = {
   paperless: { name: "Hobble Tap", type: "business", blurb: "Business profile" },
-  beepbop: { name: "Beep Bop", type: "personal", blurb: "Personal profile" },
+  beepbop: { name: "Personal", type: "personal", blurb: "Personal profile" },
 };
 
 export const PLATFORMS = {

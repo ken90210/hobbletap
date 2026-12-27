@@ -19,19 +19,19 @@ const uuidOrNull = (v: FormDataEntryValue | null) => {
 export async function createCard(_: CardState, formData: FormData): Promise<CardState> {
   const supabase = await requireUser();
   const { data, error } = await supabase.rpc("create_my_card", { p_label: String(formData.get("label") ?? "") });
-  if (error) return { error: /limit/i.test(error.message) ? "You've reached the 50 card limit." : "Couldn't create a card link." };
+  if (error) return { error: /limit/i.test(error.message) ? "You've reached the 50 sticker limit." : "Couldn't create a sticker link." };
   revalidatePath("/dashboard/cards");
-  return { ok: `New card link made: ${data}` };
+  return { ok: `New sticker link made: ${data}` };
 }
 
 export async function claimCard(_: CardState, formData: FormData): Promise<CardState> {
   const supabase = await requireUser();
   const code = String(formData.get("code") ?? "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-  if (!/^[A-Z0-9]{6,12}$/.test(code)) return { error: "Card codes are 8 letters and numbers, printed on the back." };
+  if (!/^[A-Z0-9]{6,12}$/.test(code)) return { error: "Sticker codes are 6 to 12 letters and numbers." };
   const { data, error } = await supabase.rpc("claim_card", { p_code: code });
   if (error || !data) return { error: "That code isn't available. Check it and try again." };
   revalidatePath("/dashboard/cards");
-  return { ok: `Card ${code} added. Choose what it opens below.` };
+  return { ok: `Sticker ${code} added. Choose what it opens below.` };
 }
 
 export async function assignCard(formData: FormData) {

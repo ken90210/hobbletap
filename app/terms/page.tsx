@@ -4,15 +4,15 @@ import { LegalShell } from "@/components/LegalShell";
 
 export const metadata: Metadata = {
   title: "Terms of sale",
-  description: "The terms that apply when you order Hobble Tap NFC cards and digital profiles.",
+  description: "The terms that apply when you use Hobble Tap stickers, pages and earlier orders.",
 };
 
 export default function TermsPage() {
   return (
-    <LegalShell title="Terms of sale" updated="1 November 2026">
+    <LegalShell title="Terms of sale" updated="27 December 2026">
       <section>
         <p>
-          These terms apply when you order NFC smart cards or digital profiles from Hobble Tap (&ldquo;we&rdquo;, &ldquo;us&rdquo;)
+          These terms apply when you ask for a sticker, use a page or have an order with Hobble Tap (&ldquo;we&rdquo;, &ldquo;us&rdquo;)
           through hobbletap.com. Please read them before you order. If you&apos;re buying as a consumer, nothing here affects
           your legal rights.
         </p>
@@ -101,8 +101,8 @@ export default function TermsPage() {
           interruptions, for example during maintenance.
         </p>
         <p>
-          Cards work with most modern phones that support NFC. Every profile also has a link and QR code, so it can be shared with
-          phones that can&apos;t read the card.
+          Stickers and cards work with most modern phones that support NFC. Every profile also has a link and QR code, so it can be shared with
+          phones that can&apos;t read them.
         </p>
       </section>
 

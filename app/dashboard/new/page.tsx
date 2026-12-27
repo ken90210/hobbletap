@@ -14,7 +14,7 @@ export default async function NewProfile({ searchParams }: { searchParams: Promi
     <div className="stack" style={{ gap: 22 }}>
       <Link href="/dashboard">← My profiles</Link>
       <div className="page-head">
-        <span className={`pill ${brand}`} style={{ justifySelf: "start" }}>{brand === "beepbop" ? "Beep Bop" : "Hobble Tap"}</span>
+        <span className={`pill ${brand}`} style={{ justifySelf: "start" }}>{brand === "beepbop" ? "Personal" : "Business"}</span>
         <h1>{brand === "beepbop" ? "New personal profile" : "New business profile"}</h1>
         <p>
           {brand === "beepbop"
