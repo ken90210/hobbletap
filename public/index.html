@@ -314,7 +314,7 @@ footer a:hover{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><b>Hobble Tap</b><p>Tap. Share. Connect.</p><p>Part of Global Hobble. © 2026</p></div>
+    <div><b>Hobble Tap</b><p>Tap. Share. Connect.</p><p>Part of Global Hobble. © 2026 Global Hobble. All rights reserved.</p></div>
     <ul aria-label="Hobble Tap">
       <li><a href="/contact">Contact</a></li><li><a href="/audit">Free paper audit</a></li><li><a href="https://instagram.com/paperless_society" rel="noopener">Instagram</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li>
     </ul>
@@ -378,8 +378,8 @@ footer a:hover{color:#fff}
       kind:'contact',name:v('name'),email:v('email'),phone:v('phone'),company:v('company'),
       message:'Free sticker request',details:{request:'free sticker',area:v('area'),place:v('place')},
       marketing_consent:f.consent.checked})
-    }).then(function(r){if(!r.ok)throw 0;form.hidden=true;$('done').hidden=false;$('done').focus();})
-      .catch(function(){msg.textContent='That didn’t send. Try again, or WhatsApp 07725 448918.';})
+    }).then(function(r){if(r.status===429)throw 429;if(!r.ok)throw 0;form.hidden=true;$('done').hidden=false;$('done').focus();})
+      .catch(function(e){msg.textContent=e===429?'We’ve had several requests from you already. Please try again later, or WhatsApp 07725 448918.':'That didn’t send. Try again, or WhatsApp 07725 448918.';})
       .finally(function(){send.disabled=false;send.textContent='Get my free sticker';});
   });
 })();

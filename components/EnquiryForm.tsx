@@ -31,6 +31,11 @@ export function EnquiryForm({ kind }: { kind: "contact" | "paper_audit" | "team_
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kind, name, email, phone: f.get("phone"), company: f.get("company"), message: f.get("message"), details, marketing_consent: f.get("marketing_consent") === "yes" }),
       });
+      if (r.status === 429) {
+        setError("We've had several messages from you already. Please try again later, or email hellopaperlesssociety@gmail.com.");
+        setState("error");
+        return;
+      }
       if (!r.ok) throw new Error();
       setState("sent");
     } catch {
